@@ -28,6 +28,15 @@ from core.model import akilli_mod, sohbet                       # noqa: E402
 from core.model.saglayici import (AracCagrisi, Kullanim, Mesaj, Parca, SaglayiciHatasi,   # noqa: E402,F401
                                   SohbetSaglayici)
 from core.tools import ajan                                      # noqa: E402,F401
+from core.tools.alan import CalismaAlani                         # noqa: E402,F401
+from core import yerel_cevap                                      # noqa: E402,F401
+from core.arama import gommeleme                                  # noqa: E402,F401
+from core.arama.motor import AramaMotoru                          # noqa: E402,F401
+from core.dosya import indeksleme                                 # noqa: E402,F401
+from core.model.akilli_mod import AkilliMod                       # noqa: E402,F401
+from core.model.ollama import OllamaGomme, OllamaSaglayici, yuklu_mu   # noqa: E402,F401
+from core.veritabani import Depo                                  # noqa: E402,F401
+import ayarlar as morpik_ayarlar                                  # noqa: E402,F401  (Morpik'in kendi ayarları)
 
 
 def gercek_talimatlar():

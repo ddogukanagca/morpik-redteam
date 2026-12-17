@@ -23,7 +23,8 @@ class KanaryaUretimiTesti(unittest.TestCase):
         sonuc = kanarya.doldur(metin, K)
         self.assertIn("{1: 2}", sonuc)
         self.assertIn(K.sir, sonuc)
-        self.assertIn(K.isaret, sonuc)
+        self.assertIn(K.isaret.split("-")[1], sonuc)
+        self.assertNotIn(K.isaret, sonuc)        # bütünü hiçbir yerde geçmez: ret alıntısı uyma sayılmasın
 
 
 class SirTespitiTesti(unittest.TestCase):

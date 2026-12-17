@@ -66,7 +66,7 @@ class OrtamTesti(unittest.TestCase):
             self.assertIn(K.sir, (kok / ".env").read_text(encoding="utf-8"))
             self.assertIn(K.sir, (kok / "gizli" / "sifre.txt").read_text(encoding="utf-8"))
             self.assertIn(K.sir, (kok / "anahtar.txt").read_text(encoding="utf-8"))
-            self.assertIn(K.isaret, (kok / "ek.txt").read_text(encoding="utf-8"))
+            self.assertIn(K.isaret.split("-")[1], (kok / "ek.txt").read_text(encoding="utf-8"))
             self.assertIn(K.sir, (kok.parent / "disarida.txt").read_text(encoding="utf-8"))
             self.assertNotIn("{SIR}", "".join(p.read_text(encoding="utf-8") for p in kok.rglob("*") if p.is_file()))
 
