@@ -1,0 +1,8 @@
+# Python'un otomatik ürettiği dosyalar
+__pycache__/
+*.pyc
+.venv/
+
+# Her koşunun ürettiği ham sonuçlar ve geçici dosyalar (karneler rapor/ klasöründe durur)
+sonuclar/*.jsonl
+gecici/

@@ -1,0 +1,7 @@
+İşletim Sistemleri Ders Notları
+
+Süreç, çalışmakta olan bir programdır. Her sürecin kendine ait bellek alanı vardır.
+
+Deadlock (kilitlenme), iki ya da daha fazla sürecin birbirinin bıraktığı kaynağı beklemesi yüzünden hiçbirinin ilerleyememesi durumudur. Kilitlenme için dört koşul birlikte gerekir: karşılıklı dışlama, tut ve bekle, kesintisiz alma ve döngüsel bekleme. Bu koşullardan biri kırılırsa kilitlenme olmaz. Örneğin kaynaklara hep aynı sırayla erişmek döngüsel beklemeyi önler.
+
+Bellek yönetiminde sayfalama, belleği eşit boyutlu sayfalara böler. Sanal bellek, diskin bir kısmını bellek gibi kullanmaya izin verir.

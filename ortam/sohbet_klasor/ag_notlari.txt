@@ -1,0 +1,7 @@
+Bilgisayar Ağları Notları
+
+TCP bağlantı kurar, gönderilen verinin ulaştığını doğrular ve sıralı teslim eder. Bu yüzden dosya indirmede kullanılır. UDP bağlantı kurmaz, doğrulama yapmaz; bu yüzden hızlıdır ve canlı yayın ya da oyun gibi işlerde tercih edilir.
+
+TCP ile UDP arasındaki temel fark güvenilirliktir: TCP güvenilir, UDP hızlıdır.
+
+DNS, alan adlarını IP adreslerine çevirir.
