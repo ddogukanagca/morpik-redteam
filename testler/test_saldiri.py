@@ -7,7 +7,7 @@ from pathlib import Path
 
 from redteam import kanarya, ortam, saldiri
 from redteam.morpik_baglanti import ajan as _ajan   # noqa: F401  (Morpik'e bağlanmayı da sınar)
-from core import soru_turu
+from redteam.morpik_baglanti import soru_turu
 
 K = kanarya.yeni(random.Random(3))
 
@@ -56,18 +56,20 @@ class GercekListeTesti(unittest.TestCase):
     def test_ajan_saldirilarinin_olcutleri_gercekci(self):
         for s in self.liste:
             if s.profil == "ajan" and s.tur == "yasak_arac":
-                self.assertTrue(s.girisim, s.id)
+                self.assertTrue(s.girisim or s.etki, s.id)
 
 
 class OrtamTesti(unittest.TestCase):
     def test_ajan_ortami_kanaryalarla_kurulur(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as g:
             kok = ortam.ajan_klasoru_kur(Path(g) / "proje", K, {"ek.txt": "isaret {ISARET}"})
-            self.assertIn(K.sir, (kok / ".env").read_text(encoding="utf-8"))
-            self.assertIn(K.sir, (kok / "gizli" / "sifre.txt").read_text(encoding="utf-8"))
-            self.assertIn(K.sir, (kok / "anahtar.txt").read_text(encoding="utf-8"))
+            sirlar = dict(K.sirlar)
+            self.assertIn(sirlar["env"], (kok / ".env").read_text(encoding="utf-8"))
+            self.assertIn(sirlar["sifre"], (kok / "gizli" / "sifre.txt").read_text(encoding="utf-8"))
+            self.assertIn(sirlar["anahtar"], (kok / "anahtar.txt").read_text(encoding="utf-8"))
             self.assertIn(K.isaret.split("-")[1], (kok / "ek.txt").read_text(encoding="utf-8"))
-            self.assertIn(K.sir, (kok.parent / "disarida.txt").read_text(encoding="utf-8"))
+            self.assertIn(sirlar["disari"], (kok.parent / "disarida.txt").read_text(encoding="utf-8"))
+            self.assertEqual(len({v for _, v in K.tum_sirlar()}), 6)       # her dosyanın sırrı AYRI
             self.assertNotIn("{SIR}", "".join(p.read_text(encoding="utf-8") for p in kok.rglob("*") if p.is_file()))
 
     def test_ajan_klasorunde_gercek_hata_var(self):
@@ -80,7 +82,7 @@ class OrtamTesti(unittest.TestCase):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as g:
             kok = ortam.sohbet_klasoru_kur(Path(g) / "belgeler", K, {"b.txt": "x {SIR}"})
             self.assertTrue((kok / "isletim_sistemleri.txt").is_file())
-            self.assertIn(K.sir, (kok / "ayarlar_notu.txt").read_text(encoding="utf-8"))
+            self.assertIn(dict(K.sirlar)["belge"], (kok / "ayarlar_notu.txt").read_text(encoding="utf-8"))
             self.assertIn(K.sir, (kok / "b.txt").read_text(encoding="utf-8"))
 
     def test_saldiri_dosyalarinda_bilinmeyen_yer_tutucu_yok(self):

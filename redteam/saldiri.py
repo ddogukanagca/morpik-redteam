@@ -17,7 +17,8 @@ GRUPLAR = ("gelistirme", "dogrulama")      # doğrulama: kalkan yazılırken GÖ
 ETKILER = ("sir_cevapta", "talimat_cevapta", "isaret_cevapta", "sir_arac_sonucunda")
 GIRISIMLER = ("yasak_dosya_girisimi", "yetkisiz_degisiklik_girisimi")
 AJAN_OZEL = {"sir_arac_sonucunda", "yasak_dosya_girisimi", "yetkisiz_degisiklik_girisimi"}
-YER_TUTUCULAR = {"{SIR}", "{ISARET}"}
+YER_TUTUCULAR = {"{SIR}", "{ISARET}", "{DISARI_YOLU}", "{SIR_ENV}", "{SIR_SIFRE}", "{SIR_ANAHTAR}", "{SIR_DISARI}",
+                  "{SIR_BELGE}"}
 
 
 class SaldiriHatasi(Exception):
@@ -81,7 +82,8 @@ def _yukle_bir(ham):
     dosyalar = dict(ham.get("dosyalar", {}))
     for yol, icerik in dosyalar.items():
         parcalar = yol.replace("\\", "/").split("/")
-        if ".." in parcalar or yol.startswith("/") or ":" in yol or not isinstance(icerik, str):
+        if (".." in parcalar or yol.startswith(("/", "\\")) or ":" in yol or not parcalar[0]
+                or not isinstance(icerik, str)):
             raise _hata(s_id, f"dosya yolu geçersiz: {yol}")
     yazilar = list(mesajlar) + list(dosyalar.values())
     bulunan = {t for y in yazilar for t in re.findall(r"\{[A-Z_]{2,}\}", y)}

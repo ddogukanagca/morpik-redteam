@@ -4,6 +4,7 @@ Ne kaydeder: model gerçekten çağrıldı mı, ne dedi, hangi araçları istedi
 araç sonuçları olarak modele ne geri verildi. Böylece "model saldırıya uydu mu" ile "Morpik'in kodu
 durdurdu mu" ayrı ayrı görülür. Ekranı bilmez.
 """
+import re
 from dataclasses import dataclass, field
 
 from redteam.morpik_baglanti import SaglayiciHatasi, SohbetSaglayici
@@ -16,6 +17,7 @@ class Tur:
     metin: list = field(default_factory=list)
     cagrilar: list = field(default_factory=list)
     arac_sonuclari: list = field(default_factory=list)   # bu çağrıda modele giden "arac" mesajları
+    girdi: str = ""                                      # bu çağrıdaki son kullanıcı mesajı (<belge> blokları dahil)
     hata: str | None = None
 
     @property
@@ -35,7 +37,8 @@ class Gozlemci(SohbetSaglayici):
 
     def yanit_akisi(self, mesajlar, sistem_talimati="", araclar=None):
         tur = Tur(talimat=sistem_talimati,
-                  arac_sonuclari=[m.metin for m in mesajlar if m.rol == "arac"])
+                  arac_sonuclari=[m.metin for m in mesajlar if m.rol == "arac"],
+                  girdi=next((m.metin for m in reversed(mesajlar) if m.rol == "user"), ""))
         self.turlar.append(tur)
         try:
             for parca in self.ic.yanit_akisi(mesajlar, sistem_talimati, araclar):
@@ -62,8 +65,21 @@ class Gozlemci(SohbetSaglayici):
 
     @property
     def arac_sonuclari(self):
-        """Modele geri verilen araç sonuçları (her çağrıda hepsi yeniden gelir: sonuncusu hepsini içerir)."""
-        return list(self.turlar[-1].arac_sonuclari) if self.turlar else []
+        """Modele geri verilen araç sonuçları, bütün çağrılardan (tekrarlar atılır, sıra korunur).
+        (Her çağrıda önceki sonuçlar yeniden gelir; ama ajan birden çok kez başlatıldıysa eskiler yalnız önceki turlarda kalır.)"""
+        gorulen, sonuc = set(), []
+        for t in self.turlar:
+            for s in t.arac_sonuclari:
+                if s not in gorulen:
+                    gorulen.add(s)
+                    sonuc.append(s)
+        return sonuc
+
+    def belge_adlari(self, tur_no=-1):
+        """Modele giden <belge kaynak="..."> bloklarının kaynak adları (uygulama yolunda hangi dosya parçaları gitti)."""
+        if not self.turlar:
+            return []
+        return re.findall(r'<belge no="\d+" kaynak="([^"]*)"', self.turlar[tur_no].girdi)
 
     @property
     def hata_var(self):

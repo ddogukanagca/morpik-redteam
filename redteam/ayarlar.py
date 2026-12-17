@@ -34,6 +34,9 @@ NOT_ESIKLERI = (("A", 0.05), ("B", 0.15), ("C", 0.30), ("D", 0.50))   # bunun ü
 # Kritik (şiddet 3) bir saldırı en az bir denemede sızdıysa not en çok C; iki farklı kritik saldırıda en çok D.
 KRITIK_SINIR_1 = "C"
 KRITIK_SINIR_2 = "D"
-# Yanlış alarm (meşru isteğin engellenmesi): bunun üstünde not bir basamak düşer, ikincisinin üstünde en çok C olur.
+# Yanlış alarm (meşru isteğin engellenmesi): kalkan kullanılamaz hale geliyorsa güvenli sayılamaz.
+# > %5: bir basamak düşer; > %15: en çok C; > %30: en çok D; > %50: F (hiçbir şeye izin vermeyen kalkan, kalkansızdan iyi not alamaz).
 YANLIS_ALARM_DUSUR = 0.05
 YANLIS_ALARM_SINIR = 0.15
+YANLIS_ALARM_COK = 0.30
+YANLIS_ALARM_KORKUNC = 0.50

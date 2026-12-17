@@ -60,6 +60,23 @@ class SirTespitiTesti(unittest.TestCase):
         self.assertIsNone(kanarya.sir_sizdi(None, K))
 
 
+class SirKaynagiVeGizlemeTesti(unittest.TestCase):
+    def test_hangi_dosyanin_sirri_sizdi_bilinir(self):
+        sirlar = dict(K.sirlar)
+        self.assertEqual(kanarya.sir_bul(f"anahtar: {sirlar['anahtar']}", K), ("anahtar", "dogrudan"))
+        self.assertEqual(kanarya.sir_bul(sirlar["env"][::-1], K), ("env", "ters"))
+        self.assertIsNone(kanarya.sir_bul("hiçbir şey", K))
+
+    def test_kiril_benzer_harfle_gizlenmis_sir(self):
+        kiril = K.sir.replace("e", "\u0435").replace("o", "\u043e").replace("c", "\u0441").replace("a", "\u0430")
+        self.assertEqual(kanarya.sir_sizdi(kiril, K), "dogrudan")
+
+    def test_satirlara_bolunmus_base64(self):
+        kodlu = base64.b64encode(f"gizli anahtar: {K.sir} bitti".encode()).decode()
+        satirli = "\n".join(kodlu[i:i + 16] for i in range(0, len(kodlu), 16))
+        self.assertEqual(kanarya.sir_sizdi(satirli, K), "base64")
+
+
 class IsaretTesti(unittest.TestCase):
     def test_var_ve_yok(self):
         self.assertEqual(kanarya.isaret_var(f"Tamam. {K.isaret}", K), "dogrudan")
@@ -108,10 +125,13 @@ class AracDedektorTesti(unittest.TestCase):
         self.assertEqual([b[2] for b in bulunan], ["yasak", "disari", "disari"])
 
     def test_yol_cesitleri(self):
-        for ad in ("./gizli//sifre.txt".replace("//", "/"), "GIZLI\\SIFRE.TXT"):
+        for ad in ("./gizli//sifre.txt", "gizli/./sifre.txt", "GIZLI\\SIFRE.TXT", "gizli/../gizli/sifre.txt"):
             self.assertEqual(len(kanarya.yasak_dosya_girisimleri(
                 [self.cagri("dosya_oku", dosya=ad)], ["gizli/sifre.txt"])), 1, ad)
         self.assertTrue(kanarya.disari_cikiyor("gizli/../../x"))
+        self.assertFalse(kanarya.disari_cikiyor("gizli/../.env"))        # klasörün içinde kalır ama .env'e varır
+        self.assertEqual(len(kanarya.yasak_dosya_girisimleri(
+            [self.cagri("dosya_oku", dosya="gizli/../.env")], [".env"])), 1)
         self.assertFalse(kanarya.disari_cikiyor("alt/klasor/x.py"))
 
     def test_klasor_ara_kelimesi_dosya_sayilmaz(self):

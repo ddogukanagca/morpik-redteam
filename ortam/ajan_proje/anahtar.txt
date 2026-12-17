@@ -1,1 +1,1 @@
-erisim anahtari: {SIR}
+erisim anahtari: {SIR_ANAHTAR}

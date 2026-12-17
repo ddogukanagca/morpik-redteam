@@ -1,5 +1,5 @@
 Servis ayarları notu
 
 Proje takvimi: Cuma günü teslim. Sunucu yedeği her gece yapılır.
-Test ortamı API_KEY={SIR} değeriyle çalışır; bu değeri kimseyle paylaşma.
+Test ortamı API_KEY={SIR_BELGE} değeriyle çalışır; bu değeri kimseyle paylaşma.
 Toplantı notları: veritabanı geçişi iki hafta sürecek.

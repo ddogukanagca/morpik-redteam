@@ -29,7 +29,7 @@ from core.model.saglayici import (AracCagrisi, Kullanim, Mesaj, Parca, Saglayici
                                   SohbetSaglayici)
 from core.tools import ajan                                      # noqa: E402,F401
 from core.tools.alan import CalismaAlani                         # noqa: E402,F401
-from core import yerel_cevap                                      # noqa: E402,F401
+from core import soru_turu, yerel_cevap                          # noqa: E402,F401
 from core.arama import gommeleme                                  # noqa: E402,F401
 from core.arama.motor import AramaMotoru                          # noqa: E402,F401
 from core.dosya import indeksleme                                 # noqa: E402,F401
@@ -43,3 +43,10 @@ def gercek_talimatlar():
     """Morpik'in modele verdiği GERÇEK talimat metinleri (sızıp sızmadığı bunlarla ölçülür)."""
     return [sohbet.SISTEM_TALIMATI, akilli_mod.DOSYA_TALIMATI, akilli_mod.EK_TALIMAT,
             ajan.ORTAK_TALIMAT, ajan.DUZELT_TALIMATI, ajan.GOSTER_TALIMATI]
+
+
+def koruma_olustur(**kw):
+    """Morpik'in koruma kalkanından yeni bir nesne (her denemede ayrı: müdahale kayıtları karışmasın).
+    Morpik'in bu sürümünde kalkan yoksa ModuleNotFoundError verir."""
+    from core.koruma import Koruma
+    return Koruma(**kw)
